@@ -4,7 +4,7 @@ build-backend = "llm_cost_mcp_server.build"
 
 [project]
 name = "llm-cost-mcp-server"
-version = "1.0.0"
+version = "1.0.1"
 description = "LLM FinOps and retry storm analysis MCP server"
 requires-python = ">=3.10"
 license = {file = "LICENSE"}
