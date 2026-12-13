@@ -5,5 +5,6 @@ LABEL org.opencontainers.image.source="https://github.com/rxlee123/llm-cost-mcp-
       io.modelcontextprotocol.server.name="io.github.rxlee123/llm-cost-mcp-server"
 COPY src ./src
 ENV PYTHONPATH=/app/src
-USER 65532:65532
+RUN groupadd -g 65532 mcp && useradd -u 65532 -g mcp --no-create-home mcp
+USER mcp
 ENTRYPOINT ["python", "-m", "llm_cost_mcp_server.server"]

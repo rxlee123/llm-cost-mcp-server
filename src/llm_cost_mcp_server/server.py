@@ -2,6 +2,13 @@
 import json
 import sys
 
+if __package__:
+    from . import __version__
+else:  # Direct script invocation
+    from __init__ import __version__
+
+PROTOCOLS = ('2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05')
+
 RATES = {
     "gpt-4o-mini": {"input": .15, "cached": .075, "output": .60, "latency": 1.2},
     "gpt-4o": {"input": 2.50, "cached": 1.25, "output": 10.0, "latency": 1.8},
@@ -54,13 +61,31 @@ def main():
     for line in sys.stdin:
         try:
             req=json.loads(line); method=req.get('method'); p=req.get('params',{}); ident=req.get('id')
-            if method=='initialize': res={"protocolVersion":p.get('protocolVersion','2024-11-05'),"capabilities":{"tools":{}},"serverInfo":{"name":"llm-cost-mcp-server","version":"1.0.0"}}
+            if method == 'initialize':
+                requested = p.get('protocolVersion')
+                res = {
+                    'protocolVersion': requested if requested in PROTOCOLS else PROTOCOLS[0],
+                    'capabilities': {'tools': {'listChanged': False}},
+                    'serverInfo': {'name': 'llm-cost-mcp-server', 'version': __version__},
+                }
             elif method=='notifications/initialized': continue
             elif method=='ping': res={}
             elif method=='tools/list': res={"tools":TOOLS}
             elif method=='tools/call':
-                try: res={"content":[{"type":"text","text":json.dumps(call(p['name'],p.get('arguments',{})))}]}
-                except Exception as e: print(json.dumps({"jsonrpc":"2.0","id":ident,"error":{"code":-32602,"message":str(e)}}),flush=True); continue
+                if p.get('name') not in [tool['name'] for tool in TOOLS]:
+                    print(json.dumps({'jsonrpc': '2.0', 'id': ident, 'error': {'code': -32602, 'message': 'Unknown tool'}}), flush=True)
+                    continue
+                try:
+                    data = call(p['name'], p.get('arguments', {}))
+                    failed = False
+                except Exception as exc:
+                    data = {'error': str(exc)}
+                    failed = True
+                res = {
+                    'content': [{'type': 'text', 'text': json.dumps(data)}],
+                    'structuredContent': {'models': data} if isinstance(data, list) else data,
+                    'isError': failed,
+                }
             else: raise KeyError(method)
             print(json.dumps({"jsonrpc":"2.0","id":ident,"result":res}),flush=True)
         except Exception as e:

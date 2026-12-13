@@ -2,5 +2,9 @@
   "$schema": "https://glama.ai/mcp/schemas/server.json",
   "maintainers": [
     "rxlee123"
-  ]
+  ],
+  "name": "llm-cost-mcp-server",
+  "description": "Estimate LLM spend, detect retry storms, compare model budgets, and audit agent cost guardrails.",
+  "repository": "https://github.com/rxlee123/llm-cost-mcp-server",
+  "license": "MIT"
 }

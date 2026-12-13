@@ -13,4 +13,16 @@ class Tools(unittest.TestCase):
   for name,args in [('estimate_llm_cost',{'model':'gpt-4o-mini','input_tokens':1,'output_tokens':1}),('detect_retry_storm',{'trace':'[]'}),('compare_model_budgets',{'calls_per_day':1,'avg_input_tokens':1,'avg_output_tokens':1}),('audit_cost_guardrails',{'config':{}})]: req.append({'jsonrpc':'2.0','id':len(req)+1,'method':'tools/call','params':{'name':name,'arguments':args}})
   p=subprocess.run([sys.executable,os.path.join(os.path.dirname(__file__),'..','src','llm_cost_mcp_server','server.py')],input='\n'.join(map(json.dumps,req))+'\n',text=True,capture_output=True,check=True)
   out=[json.loads(x) for x in p.stdout.splitlines()]; self.assertEqual(len(out),6); self.assertEqual(len(out[1]['result']['tools']),4); self.assertTrue(all('result' in x for x in out))
+  init = out[0]['result']
+  self.assertIs(init['capabilities']['tools']['listChanged'], False)
+  self.assertEqual(init['serverInfo']['version'], '1.0.2')
+  for request, reply in zip(req[2:], out[2:]):
+   result = reply['result']
+   self.assertIs(result['isError'], False)
+   self.assertIsInstance(result['structuredContent'], dict)
+   data = json.loads(result['content'][0]['text'])
+   if request['params']['name'] == 'compare_model_budgets':
+    self.assertIsInstance(data, list)
+    data = {'models': data}
+   self.assertEqual(result['structuredContent'], data)
 if __name__=='__main__': unittest.main()
