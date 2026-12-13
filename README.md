@@ -4,7 +4,7 @@
 
 Zero-dependency Python 3.10+ stdio MCP server for practical LLM FinOps. Built-in reference rates (USD per million tokens) are illustrative defaults; verify provider pricing and override with `rates` before budgeting. Tools: `estimate_llm_cost` (input/cached/output and monthly/10k projections), `detect_retry_storm` (JSON/JSONL execution traces), `compare_model_budgets` (30-day cost and latency estimates), and `audit_cost_guardrails`.
 
-Run with `PYTHONPATH=src python -m llm_cost_mcp_server.server` or `docker run --rm -i ghcr.io/rxlee123/llm-cost-mcp-server:1.0.2`. No third-party runtime dependencies.
+Run with `PYTHONPATH=src python -m llm_cost_mcp_server.server` or `docker run --rm -i ghcr.io/rxlee123/llm-cost-mcp-server:1.0.3`. No third-party runtime dependencies.
 
 Tool calls include JSON text and `structuredContent`. For `compare_model_budgets`, the text keeps its original array format and `structuredContent.models` contains the same rows.
 

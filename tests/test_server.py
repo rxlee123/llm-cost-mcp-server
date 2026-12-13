@@ -15,7 +15,7 @@ class Tools(unittest.TestCase):
   out=[json.loads(x) for x in p.stdout.splitlines()]; self.assertEqual(len(out),6); self.assertEqual(len(out[1]['result']['tools']),4); self.assertTrue(all('result' in x for x in out))
   init = out[0]['result']
   self.assertIs(init['capabilities']['tools']['listChanged'], False)
-  self.assertEqual(init['serverInfo']['version'], '1.0.2')
+  self.assertEqual(init['serverInfo']['version'], '1.0.3')
   for request, reply in zip(req[2:], out[2:]):
    result = reply['result']
    self.assertIs(result['isError'], False)

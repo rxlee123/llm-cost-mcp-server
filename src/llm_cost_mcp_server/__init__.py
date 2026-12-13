@@ -1,3 +1,3 @@
 """LLM cost and retry-storm MCP server."""
 
-__version__ = "1.0.2"
+__version__ = "1.0.3"
