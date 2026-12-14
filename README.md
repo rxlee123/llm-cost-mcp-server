@@ -8,6 +8,8 @@ Zero-dependency Python 3.10+ stdio MCP server for practical LLM FinOps. Built-in
 
 Run with `PYTHONPATH=src python -m llm_cost_mcp_server.server` or `docker run --rm -i ghcr.io/rxlee123/llm-cost-mcp-server:1.0.3`. No third-party runtime dependencies.
 
+To run this image from your MCP client, select `llm-cost` in the [MCP Multi-Client Config Generator](https://rxlee123.github.io/tools/mcp-client-config-generator.html) and copy the generated JSON.
+
 Tool calls include JSON text and `structuredContent`. For `compare_model_budgets`, the text keeps its original array format and `structuredContent.models` contains the same rows.
 
 - [Interactive LLM Cost Calculator](https://rxlee123.github.io/tools/llm-cost-calculator.html)
