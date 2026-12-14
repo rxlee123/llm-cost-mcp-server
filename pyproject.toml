@@ -1,6 +1,6 @@
 [build-system]
-requires = []
-build-backend = "llm_cost_mcp_server.build"
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "llm-cost-mcp-server"
@@ -17,3 +17,6 @@ Documentation = "https://github.com/rxlee123/llm-cost-mcp-server#readme"
 
 [project.scripts]
 llm-cost-mcp-server = "llm_cost_mcp_server.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
