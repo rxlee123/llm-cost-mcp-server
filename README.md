@@ -14,6 +14,10 @@ Tool calls include JSON text and `structuredContent`. For `compare_model_budgets
 - [$19 LLM Cost & Retry-Storm Profiler Pro Kit](https://rxlee3.gumroad.com/l/qnrdk)
 - [$39 5-in-1 Suite](https://rxlee3.gumroad.com/l/qklfjg)
 
+## Retry-storm audit
+
+Try the free [Retry-Storm Simulator](https://rxlee123.github.io/tools/llm-retry-storm-simulator.html) or the zero-dependency [llm_retry_audit.py audit CLI](https://gist.github.com/rxlee123/78c0ff33c2f18c1aa8094c0d263766ac).
+
 ## Glama listing
 
 [![rxlee123/llm-cost-mcp-server MCP server](https://glama.ai/mcp/servers/rxlee123/llm-cost-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/rxlee123/llm-cost-mcp-server)
