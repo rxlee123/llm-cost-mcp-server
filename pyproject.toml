@@ -10,5 +10,10 @@ requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 
+[project.urls]
+Homepage = "https://rxlee123.github.io/tools/llm-cost-calculator.html"
+Repository = "https://github.com/rxlee123/llm-cost-mcp-server"
+Documentation = "https://github.com/rxlee123/llm-cost-mcp-server#readme"
+
 [project.scripts]
 llm-cost-mcp-server = "llm_cost_mcp_server.server:main"
