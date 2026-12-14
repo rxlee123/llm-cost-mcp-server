@@ -13,6 +13,7 @@ Tool calls include JSON text and `structuredContent`. For `compare_model_budgets
 - [Interactive LLM Cost Calculator](https://rxlee123.github.io/tools/llm-cost-calculator.html)
 - [$19 LLM Cost & Retry-Storm Profiler Pro Kit](https://rxlee3.gumroad.com/l/qnrdk)
 - [$39 5-in-1 Suite](https://rxlee3.gumroad.com/l/qklfjg)
+- [$49 7-in-1 All-Access Suite](https://rxlee3.gumroad.com/l/memccg) — save $80 compared with buying all seven kits separately.
 
 ## Retry-storm audit
 
