@@ -1,5 +1,7 @@
 # llm-cost-mcp-server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-rxlee123-llm-cost-mcp-server-4433d6bb/badge.svg)](https://www.tensorblock.co/mcp/servers/github-rxlee123-llm-cost-mcp-server-4433d6bb)
+
 <img src="assets/logo-400.png" alt="llm-cost-mcp-server logo" width="96" height="96">
 
 **Official MCP Registry:** `io.github.rxlee123/llm-cost-mcp-server`
